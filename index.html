@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f6">
+    <meta name="description" content="PChatX — simple, encrypted conversations.">
+    <title>PChatX — Chats</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <section class="login-screen" id="login-screen">
+      <div class="login-card">
+        <div class="login-brand"><span class="login-brand-mark">P</span><span>PChatX</span></div>
+        <h1>Private chats, simply</h1>
+        <p class="login-intro">Sign in with a Matrix account. PChatX does not store your password.</p>
+        <form id="login-form">
+          <label class="login-field">HOMESERVER
+            <input id="homeserver" type="url" value="https://matrix.org" autocomplete="url" required>
+          </label>
+          <label class="login-field">MATRIX USER ID
+            <input id="login-email" type="text" placeholder="@name:matrix.org" autocomplete="username" required>
+          </label>
+          <label class="login-field">PASSWORD
+            <input id="login-password" type="password" placeholder="Matrix account password" autocomplete="current-password" required>
+          </label>
+          <p class="login-error" id="login-error" role="alert" hidden></p>
+          <button class="login-submit" id="login-submit" type="submit">Sign in</button>
+        </form>
+        <p class="matrix-signup">New to Matrix? <a href="https://app.element.io/#/register" target="_blank" rel="noopener noreferrer">Create a free account with Element</a>, then sign in here.</p>
+        <p class="login-warning">Chats are end-to-end encrypted when the room shows the lock. Save your Matrix recovery key and verify contacts/devices in Matrix before trusting sensitive conversations.</p>
+      </div>
+    </section>
+
+    <div class="app-shell" hidden>
+      <main class="main-area">
+        <section class="view-panel" id="messages-view" aria-label="Messages">
+          <div class="inbox">
+            <header class="inbox-heading">
+              <div><p class="eyebrow">PCHATX</p><h1>Chats</h1></div>
+              <div class="inbox-actions">
+                <button class="icon-button account-button" id="open-profile" type="button" aria-label="Account settings" title="Account">
+                  <span class="avatar avatar-me" id="inbox-account-avatar">?</span>
+                </button>
+                <button class="icon-button new-chat-button" id="new-chat" type="button" aria-label="Start a new chat" title="New chat">＋</button>
+              </div>
+            </header>
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="chat-search" type="search" placeholder="Search conversations" autocomplete="off"></label>
+            <div class="inbox-tabs" role="tablist" aria-label="Conversation filter">
+              <button class="inbox-tab is-active" data-filter="all" type="button" role="tab" aria-selected="true">All <span id="all-count">0</span></button>
+              <button class="inbox-tab" data-filter="unread" type="button" role="tab" aria-selected="false">Unread <span id="unread-count">0</span></button>
+            </div>
+            <div class="conversation-list" id="conversation-list" aria-label="Conversations"></div>
+          </div>
+
+          <section class="chat-panel" aria-label="Conversation">
+            <header class="chat-header">
+              <button class="back-to-chats" id="back-to-chats" type="button" aria-label="Back to chats">‹</button>
+              <div class="chat-person">
+                <div class="avatar avatar-lena" id="chat-avatar">?</div>
+                <div><h2><span id="chat-name">Select a chat</span><span class="verified-badge" id="chat-verified" hidden aria-label="Verified contact" title="Cross-signing verified">✓</span></h2>
+                  <p id="chat-presence">Messages are end-to-end encrypted in locked rooms.</p></div>
+              </div>
+              <div class="chat-header-actions">
+                <button class="icon-button chat-account-button" id="open-profile-chat" type="button" aria-label="Account settings" title="Account"><span class="avatar avatar-me" id="chat-account-avatar">?</span></button>
+              </div>
+            </header>
+            <div class="message-area" id="message-area" aria-live="polite"><p class="empty-state">Choose a conversation or start a new encrypted chat.</p></div>
+            <form class="composer" id="message-form">
+              <div class="composer-tools">
+                <button class="tool-button" id="photo-button" type="button" aria-label="Attach a photo" title="Attach a photo">＋</button>
+                <button class="tool-button" id="gif-button" type="button" aria-label="Attach a GIF" title="Attach a GIF">GIF</button>
+                <input id="photo-input" type="file" accept="image/*" hidden>
+                <input id="gif-input" type="file" accept="image/gif" hidden>
+                <div class="emoji-wrap"><button class="tool-button emoji-trigger" id="emoji-button" type="button" aria-label="Choose emoji" title="Choose emoji">☺</button><div class="emoji-picker" id="emoji-picker" hidden aria-label="Emoji picker"></div></div>
+              </div>
+              <textarea id="message-input" rows="1" placeholder="Write a message..." aria-label="Write a message" disabled></textarea>
+              <div class="composer-bottom"><span id="encryption-hint">Choose an encrypted chat to send messages.</span><button class="send-button" type="submit" aria-label="Send message" disabled>↑</button></div>
+            </form>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="app-dialog" id="app-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="icon-button dialog-close" aria-label="Close dialog">×</button></form>
+      <div id="dialog-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
